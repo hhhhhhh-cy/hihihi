@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+    <title>💌 Lời Chúc Giáng Sinh Yêu Thương Dễ Thương 🎄</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        :root {
+            --color-bg-light: #E4DFC2; 
+            --color-text-dark: #683E26;
+            --color-accent-gold: #CDAA82;
+            --color-primary-red: #AC231B;
+            --color-secondary-green: #666F5C;
+            --font-handwriting: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        /* ------------------- Cấu trúc và Nền ------------------- */
+        body {
+            font-family: var(--font-handwriting);
+            background-color: var(--color-bg-light);
+            color: var(--color-text-dark);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        header {
+            padding: 20px;
+            background-color: var(--color-accent-gold);
+            color: var(--color-text-dark);
+            border-bottom: 5px solid var(--color-primary-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: var(--color-primary-red);
+            text-shadow: 2px 2px 0px var(--color-text-dark);
+            margin: 0;
+            margin-left: 15px;
+        }
+
+        /* ------------------- LOGO CÂY THÔNG NOEL (CSS) ------------------- */
+        #logo-christmas-tree {
+            font-size: 3em;
+            color: var(--color-secondary-green);
+            position: relative;
+            line-height: 1;
+            text-shadow: 0 0 5px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #logo-christmas-tree::before {
+            content: '▲';
+            color: var(--color-secondary-green);
+            font-size: 0.8em;
+            line-height: 0.8;
+        }
+        
+        #logo-christmas-tree::after {
+            content: '█';
+            color: #8B4513;
+            font-size: 0.3em;
+            margin-top: -0.1em;
+            line-height: 0.5;
+        }
+        /* ----------------------------------------------------------------- */
+
+        /* ------------------- Card & Form Styling ------------------- */
+        .card {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: 10px 10px 0px var(--color-secondary-green);
+            border: 3px solid var(--color-text-dark);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--color-primary-red);
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 3px dashed var(--color-accent-gold);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            font-family: var(--font-handwriting);
+            color: var(--color-text-dark);
+            background-color: #FFFCEF;
+        }
+
+        /* ------------------- Button Styling ------------------- */
+        .btn {
+            background-color: var(--color-primary-red);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            box-shadow: 0 5px 0 var(--color-text-dark);
+            transition: all 0.1s;
+            margin: 5px; 
+        }
+        .btn-secondary {
+            background-color: var(--color-secondary-green);
+            box-shadow: 0 5px 0 #4d5448;
+        }
+        .btn-secondary:hover {
+            background-color: #7b8874;
+        }
+        .btn:hover {
+            background-color: #E63946;
+        }
+        .btn:active {
+            box-shadow: 0 2px 0 var(--color-text-dark);
+            transform: translateY(3px);
+        }
+        
+        /* ------------------- Trang Trí Hoạt Họa ------------------- */
+        .decoration {
+            position: absolute;
+            font-size: 3em;
+            pointer-events: none;
+            user-select: none;
+            z-index: 10;
+            animation: float 5s infinite ease-in-out;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        #deco-cup { top: 5%; left: 5%; font-size: 4em; color: var(--color-primary-red); animation-delay: 1s; }
+        #deco-snow { top: 15%; right: 10%; font-size: 3em; color: white; text-shadow: 0 0 5px var(--color-text-dark); animation-delay: 2s;}
+        #deco-gift { bottom: 5%; left: 15%; font-size: 3.5em; animation-delay: 3s; }
+        #deco-tree { bottom: 15%; right: 5%; font-size: 5em;}
+
+        /* Phụ kiện treo cây */
+        .ornament {
+            position: fixed;
+            background-color: var(--color-primary-red);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 0 10px var(--color-secondary-green);
+            z-index: 100;
+            animation: swing 4s ease-in-out infinite;
+            transform-origin: top center;
+            top: 10px;
+            right: 10px;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: rotate(5deg); }
+            50% { transform: rotate(-5deg); }
+        }
+
+        /* ------------------- Tiện ích & QR ------------------- */
+        .hidden {
+            display: none;
+        }
+        
+        #qr-code-container {
+            padding: 10px;
+            display: inline-block;
+            background-color: white;
+            border: 5px solid transparent; 
+            border-radius: 10px;
+            margin-top: 20px;
+            /* Căn giữa QR code */
+            display: flex;
+            justify-content: center;
+        }
+        
+        #qr-code-container img, #qr-code-container canvas {
+            display: block;
+        }
+
+        #download-qr-btn {
+            background-color: var(--color-secondary-green);
+            box-shadow: 0 5px 0 #4d5448;
+        }
+
+        #read-message-section {
+            background-color: #FFFCEF;
+            border: 5px double var(--color-primary-red);
+            box-shadow: none;
+            text-align: left;
+        }
+        #message-content {
+            white-space: pre-wrap;
+            font-size: 1.2em;
+            color: var(--color-text-dark);
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 5px solid var(--color-accent-gold);
+        }
+
+        /* Thông báo gói quà */
+        #packing-message {
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 10px 10px 0px var(--color-secondary-green);
+            border: 3px solid var(--color-text-dark);
+        }
+    </style>
+</head>
+<body>
+    <div id="deco-cup" class="decoration">☕</div>
+    <div id="deco-snow" class="decoration">❄️</div>
+    <div id="deco-gift" class="decoration">🍪</div>
+    <div id="deco-tree" class="decoration">🌲</div>
+
+    <header class="header">
+        
+<div id="logo-christmas-tree"></div> 
+        <h1>Gửi Lời Chúc Giáng Sinh Yêu Thương 🎁</h1>
+        <p>Tạo một món quà nhỏ xinh xắn để gửi tặng người thân yêu của bạn.</p>
+    </header>
+
+    <main class="container">
+        <section id="read-message-section" class="card hidden">
+            <h2>🎉 Bạn có một món quà Giáng Sinh! 🎉</h2>
+            <p><strong>Gửi từ:</strong> <span id="display-sender"></span></p>
+            <div id="message-content"></div>
+            
+            <hr style="border-top: 2px solid var(--color-accent-gold);">
+            
+            <p>Ghi tên bạn vào đây để treo lên cây thông nhé:</p>
+            <form id="ornament-form">
+                <input type="text" id="ornament-name" placeholder="Tên của bạn" required>
+                <button type="submit" class="btn" style="margin-top: 10px;">Treo Lên Cây 🎄</button>
+            </form>
+            <button class="btn btn-secondary" onclick="goToHome()">Về Trang Chủ</button>
+        </section>
+        
+        <section id="message-form-section" class="card">
+            <h2>Bước 1: Viết Lời Chúc</h2>
+            <form id="christmas-message-form">
+                <div class="form-group">
+                    <label for="sender-name">Tên người gửi (Bạn):</label>
+                    <input type="text" id="sender-name" placeholder="Ví dụ: Ông Già Noel Dễ Thương" required>
+                </div>
+                <div class="form-group">
+                    <label for="recipient-name">Tên người nhận:</label>
+                    <input type="text" id="recipient-name" placeholder="Ví dụ: Bé Hạt Tiêu" required>
+                </div>
+                <div class="form-group">
+                    <label for="christmas-message">Lời chúc yêu thương:</label>
+                    <textarea id="christmas-message" rows="8" placeholder="Viết những lời chúc tốt đẹp nhất của bạn vào đây..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Gói Lại Thành Quà 🎀</button>
+            </form>
+            <div id="packing-message" class="hidden">
+                 <h2>Đang Gói Lại Thành Hộp Quà... 🎁</h2>
+                 <p style="font-size: 3em;">🎀📦</p>
+            </div>
+             <button id="view-tree-btn-home" class="btn btn-secondary">Xem Cây Thông Noel 🌲</button>
+        </section>
+
+        <section id="qr-code-section" class="card hidden">
+            <h2>Bước 2: Chia Sẻ Món Quà ✨</h2>
+            <p>Tuyệt vời! Hãy gửi **mã QR** này cho người thân của bạn.</p>
+            <div id="qr-code-container">
+                </div>
+            <button id="download-qr-btn" class="btn">Tải Mã QR 💾</button>
+            <p style="margin-top: 20px;">Hoặc chia sẻ qua liên kết:</p>
+            <textarea id="share-url" rows="3" readonly style="cursor: pointer;" onclick="this.select(); document.execCommand('copy'); alert('Đã sao chép liên kết!');"></textarea>
+            <button class="btn btn-secondary" onclick="goToHome()">Về Trang Chủ</button>
+        </section>
+        
+        <section id="christmas-tree-section" class="card hidden">
+            <h2>Cây Thông Noel Yêu Thương 🌲</h2>
+            <p>Đây là danh sách những lời chúc đã được mọi người treo lên cây trong phiên này:</p>
+            <ul id="ornaments-list">
+                </ul>
+            <button class="btn btn-secondary" onclick="goToHome()">Về Trang Chủ</button>
+        </section>
+    </main>
+
+    <div id="ornament-display" class="ornament hidden"></div>
+
+    <script>
+        // Hàm quay về trang chủ: Loại bỏ tham số URL và tải lại trang
+        function goToHome() {
+            window.location.href = window.location.pathname;
+        }
+
+        // Hàm mã hóa/giải mã cơ bản (Base64)
+        const encodeMsg = (str) => btoa(encodeURIComponent(str));
+        const decodeMsg = (str) => decodeURIComponent(atob(str));
+
+        let ornamentsArray = [];
+
+        const hideAllSections = () => {
+            document.getElementById('message-form-section').classList.add('hidden');
+            document.getElementById('qr-code-section').classList.add('hidden');
+            document.getElementById('read-message-section').classList.add('hidden');
+            document.getElementById('christmas-tree-section').classList.add('hidden');
+            document.getElementById('ornament-display').classList.add('hidden');
+        };
+
+        const updateOrnamentsList = () => {
+            const list = document.getElementById('ornaments-list');
+            list.innerHTML = '';
+            if (ornamentsArray.length === 0) {
+                list.innerHTML = '<li>Chưa có lời chúc nào được treo lên cây. Hãy là người đầu tiên!</li>';
+                return;
+            }
+            ornamentsArray.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `**${item.ornament}** (từ: ${item.sender})`;
+                list.appendChild(li);
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('christmas-message-form');
+            const qrCodeContainer = document.getElementById('qr-code-container');
+            const downloadQrBtn = document.getElementById('download-qr-btn');
+            const packingMessage = document.getElementById('packing-message');
+            const formSection = document.getElementById('message-form-section');
+
+            // ------------------- Tải QR Code -------------------
+            downloadQrBtn.addEventListener('click', () => {
+                setTimeout(() => {
+                    const canvas = qrCodeContainer.querySelector('canvas');
+                    if (canvas) {
+                        const dataURL = canvas.toDataURL('image/png');
+                        const a = document.createElement('a');
+                        a.href = dataURL;
+                        a.download = 'Loi_chuc_giang_sinh_cute.png';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                    } else {
+                        alert('Không tìm thấy mã QR để tải xuống. Vui lòng thử lại sau vài giây.');
+                    }
+                }, 100);
+            });
+            // -----------------------------------------------------------
+
+            // ------------------- Xử lý Cây Thông Noel -------------------
+            document.getElementById('view-tree-btn-home').addEventListener('click', () => {
+                hideAllSections();
+                document.getElementById('christmas-tree-section').classList.remove('hidden');
+                updateOrnamentsList();
+            });
+            // -----------------------------------------------------------
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const to = urlParams.get('to');
+            const from = urlParams.get('from');
+            const msg = urlParams.get('msg');
+
+            if (to && from && msg) {
+                // Logic xử lý khi là NGƯỜI NHẬN
+                
+                hideAllSections();
+                document.getElementById('read-message-section').classList.remove('hidden');
+
+                document.getElementById('display-sender').textContent = from;
+                document.getElementById('message-content').textContent = decodeMsg(msg);
+                
+                document.querySelector('h1').textContent = `Bạn có một món quà Giáng Sinh! 🎁`;
+                document.querySelector('title').textContent = `Lời Chúc Giáng Sinh Yêu Thương 💌`;
+
+                document.getElementById('ornament-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const ornamentName = document.getElementById('ornament-name').value;
+                    if (ornamentName) {
+                        document.getElementById('read-message-section').querySelector('h2').textContent = 'Đã treo lên cây thông! Cảm ơn bạn! 💖';
+                        document.getElementById('read-message-section').querySelector('form').classList.add('hidden');
+                        
+                        ornamentsArray.push({ ornament: ornamentName, sender: from });
+
+                        document.getElementById('ornament-display').innerHTML = `🌟 **${ornamentName}** <br> Gửi từ: ${from}`;
+                        document.getElementById('ornament-display').classList.remove('hidden');
+                    }
+                });
+
+            } else {
+                // Logic xử lý khi là NGƯỜI GỬI (Tạo lời chúc)
+                hideAllSections();
+                formSection.classList.remove('hidden');
+                form.classList.remove('hidden');
+                packingMessage.classList.add('hidden'); 
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const senderName = document.getElementById('sender-name').value;
+                    const recipientName = document.getElementById('recipient-name').value;
+                    const message = document.getElementById('christmas-message').value;
+
+                    const encodedMsg = encodeMsg(message);
+                    
+                    const shareURL = `${window.location.origin}${window.location.pathname}?to=${encodeURIComponent(recipientName)}&from=${encodeURIComponent(senderName)}&msg=${encodedMsg}`;
+
+                    form.classList.add('hidden');
+                    packingMessage.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        hideAllSections();
+                        document.getElementById('qr-code-section').classList.remove('hidden');
+                        document.getElementById('share-url').value = shareURL;
+
+                        qrCodeContainer.innerHTML = ''; 
+                        
+                        // *** PHẦN ĐÃ ĐƯỢC CẬP NHẬT: Tăng kích thước QR lên 300x300 ***
+                        new QRCode(qrCodeContainer, {
+                            text: shareURL,
+                            width: 300,      // Tăng kích thước
+                            height: 300,     // Tăng kích thước
+                            colorDark : "#000000",
+                            colorLight : "#FFFFFF",
+                            correctLevel : QRCode.CorrectLevel.H
+                        });
+                        
+                    }, 1500); 
+                });
+            }
+        });
+    </script>
+</body>
+</html>
